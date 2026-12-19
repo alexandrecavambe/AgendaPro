@@ -1,245 +1,142 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".form-wizard");
+  const progress = form.querySelector(".progress");
+  const stepsContainer = form.querySelector(".steps-container");
+  const steps = form.querySelectorAll(".step");
+  const stepsIndicators = form.querySelectorAll(".progress-container li");
 
-document.addEventListener('DOMContentLoaded', () => {
+  const prevButton = form.querySelector(".prev-btn");
+  const nextButton = form.querySelector(".next-btn");
+  const submitButton = form.querySelector(".submit-btn");
 
-    // =====================================
-    // ELEMENTOS DO FORMULÁRIO
-    // =====================================
+  document.documentElement.style.setProperty("--steps", stepsIndicators.length);
 
-    const form = document.querySelector('.form-wizard');
+  let currentStep = 0;
 
-    const progress = form.querySelector('.progress');
-    const stepsContainer = form.querySelector('.steps-container');
-    const steps = form.querySelectorAll('.step');
-    const stepsIndicators = form.querySelectorAll('.progress-container li');
+  const updateButton = () => {
+    prevButton.hidden = currentStep === 0;
+    nextButton.hidden = currentStep >= stepsIndicators.length - 1;
+    submitButton.hidden = !nextButton.hidden;
+  };
 
-    const prevButton = form.querySelector('.prev-btn');
-    const nextButton = form.querySelector('.next-btn');
-    const submitButton = form.querySelector('.submit-btn');
+  const updateProgress = () => {
+    const width = currentStep / (stepsIndicators.length - 1);
 
-    document.documentElement.style.setProperty(
-        "--steps",
-        stepsIndicators.length
-    );
+    progress.style.transform = `scaleX(${width})`;
 
-    let currentStep = 0;
-
-
-    // =====================================
-    // ATUALIZAR PROGRESSO
-    // =====================================
-
-    const updateProgress = () => {
-
-        let width = currentStep / (stepsIndicators.length - 1);
-
-        progress.style.transform = `scaleX(${width})`;
-
-        // Atualizar indicadores
-        stepsIndicators.forEach((indicator, index) => {
-            indicator.classList.toggle('current', currentStep === index);
-            indicator.classList.toggle('done', currentStep > index);
-        });
-
-        // Atualizar etapas
-        steps.forEach((step, index) => {
-            step.style.transform = `translateX(-${currentStep * 100}%)`;
-            step.classList.toggle('current', currentStep === index);
-        });
-
-        updateButton();
-
-        // Calcular a altura depois de atualizar as etapas
-        requestAnimationFrame(() => {
-            const activeStep = steps[currentStep];
-
-            stepsContainer.style.height =
-                `${activeStep.getBoundingClientRect().height}px`;
-        });
-    };
-
-
-    // =====================================
-    // ATUALIZAR BOTÕES
-    // =====================================
-
-    const updateButton = () => {
-
-        prevButton.hidden = currentStep === 0;
-
-        nextButton.hidden =
-            currentStep >= stepsIndicators.length - 1;
-
-        submitButton.hidden = !nextButton.hidden;
-    };
-
-
-    // =====================================
-    // VALIDAR ETAPA ATUAL
-    // =====================================
-
-    const isValidStep = () => {
-
-        const fields = steps[currentStep].querySelectorAll(
-            'input, textarea'
-        );
-
-        return [...fields].every((field) => field.reportValidity());
-    };
-
-
-    // =====================================
-    // ABRIR MODAL
-    // =====================================
-
-    const openModais = document.querySelectorAll('.open-modal');
-
-    openModais.forEach(openModal => {
-
-        openModal.addEventListener('click', () => {
-
-            const modalId = openModal.getAttribute('data-modal');
-
-            const modal = document.getElementById(modalId);
-
-            modal.showModal();
-
-            requestAnimationFrame(() => {
-                updateProgress();
-            });
-
-        });
-
+    stepsIndicators.forEach((indicator, index) => {
+      indicator.classList.toggle("current", currentStep === index);
+      indicator.classList.toggle("done", currentStep > index);
     });
 
-
-    // =====================================
-    // FECHAR MODAL
-    // =====================================
-
-    const closeModais = document.querySelectorAll('.close-modal');
-
-    closeModais.forEach(closeModal => {
-
-        closeModal.addEventListener('click', () => {
-
-            const modalId = closeModal.getAttribute('data-modal');
-
-            const modal = document.getElementById(modalId);
-
-            modal.close();
-
-        });
-
+    steps.forEach((step, index) => {
+      step.style.transform = `translateX(-${currentStep * 100}%)`;
+      step.classList.toggle("current", currentStep === index);
     });
 
+    updateButton();
 
-    // =====================================
-    // EVENTOS DOS INPUTS
-    // =====================================
+    requestAnimationFrame(() => {
+      const activeStep = steps[currentStep];
 
-    const inputs = form.querySelectorAll('input, textarea');
-
-    inputs.forEach(input => {
-
-        input.addEventListener('focus', (e) => {
-
-            const focusedElement = e.target;
-
-            const focusedStep = [...steps].findIndex(step =>
-                step.contains(focusedElement)
-            );
-
-            if (focusedStep !== -1 && focusedStep !== currentStep) {
-
-                if (!isValidStep()) {
-                    return;
-                }
-
-                currentStep = focusedStep;
-
-                updateProgress();
-
-                stepsContainer.scrollTop = 0;
-                stepsContainer.scrollLeft = 0;
-
-            }
-
-        });
-
+      stepsContainer.style.height = `${activeStep.getBoundingClientRect().height}px`;
     });
+  };
 
+  const isValidStep = () => {
+    const fields = steps[currentStep].querySelectorAll("input, textarea");
 
-    // =====================================
-    // ENVIAR FORMULÁRIO
-    // =====================================
+    return [...fields].every((field) => field.reportValidity());
+  };
 
-    form.addEventListener('submit', (e) => {
+  // Abrir modal
+  const openModais = document.querySelectorAll(".open-modal");
 
-        e.preventDefault();
+  openModais.forEach((openModal) => {
+    openModal.addEventListener("click", () => {
+      const modalId = openModal.getAttribute("data-modal");
+      const modal = document.getElementById(modalId);
 
-        if (!form.checkVisibility()) return;
+      modal.showModal();
 
-        const formData = new FormData(form);
-
-        console.log(Object.fromEntries(formData));
-
-        submitButton.disabled = true;
-
-        submitButton.textContent = 'Submitting...';
-
-        setTimeout(() => {
-
-            document.querySelector('.completed').hidden = false;
-
-        });
-
+      requestAnimationFrame(() => {
+        updateProgress();
+      });
     });
+  });
 
+  // Fechar modal
+  const closeModais = document.querySelectorAll(".close-modal");
 
-    // =====================================
-    // BOTÃO ANTERIOR
-    // =====================================
+  closeModais.forEach((closeModal) => {
+    closeModal.addEventListener("click", () => {
+      const modalId = closeModal.getAttribute("data-modal");
+      const modal = document.getElementById(modalId);
 
-    prevButton.addEventListener('click', (e) => {
-
-        e.preventDefault();
-
-        if (currentStep > 0) {
-
-            currentStep--;
-
-            updateProgress();
-
-        }
-
+      modal.close();
     });
+  });
 
+  // Navegação ao focar campos de outras etapas
+  const inputs = form.querySelectorAll("input, textarea");
 
-    // =====================================
-    // BOTÃO SEGUINTE
-    // =====================================
+  inputs.forEach((input) => {
+    input.addEventListener("focus", (e) => {
+      const focusedElement = e.target;
 
-    nextButton.addEventListener('click', (e) => {
+      const focusedStep = [...steps].findIndex((step) =>
+        step.contains(focusedElement),
+      );
 
-        e.preventDefault();
-
+      if (focusedStep !== -1 && focusedStep !== currentStep) {
         if (!isValidStep()) return;
 
-        if (currentStep < stepsIndicators.length - 1) {
+        currentStep = focusedStep;
+        updateProgress();
 
-            currentStep++;
-
-            updateProgress();
-
-        }
-
+        stepsContainer.scrollTop = 0;
+        stepsContainer.scrollLeft = 0;
+      }
     });
+  });
 
+  // Submissão do formulário
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-    // =====================================
-    // INICIALIZAR
-    // =====================================
+    if (!form.checkVisibility()) return;
 
-    updateProgress();
+    const formData = new FormData(form);
 
+    console.log(Object.fromEntries(formData));
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    setTimeout(() => {
+      document.querySelector(".completed").hidden = false;
+    });
+  });
+
+  // Botão anterior
+  prevButton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (currentStep > 0) {
+      currentStep--;
+      updateProgress();
+    }
+  });
+
+  // Botão próximo
+  nextButton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (!isValidStep()) return;
+
+    if (currentStep < stepsIndicators.length - 1) {
+      currentStep++;
+      updateProgress();
+    }
+  });
 });
