@@ -1,39 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
-   --primary: #2563EB;
-   --primary-dark: #1D4ED8;
-   --primary-light: #DBEAFE;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
 
-   --font-family: "Poppins", sans-serif;
+  --font-family: "Poppins", sans-serif;
 
-   --secondary: #7C3AED;
-   --secondary-dark: #6D28D9;
-   --secondary-light: #EDE9FE;
+  --secondary: #7c3aed;
+  --secondary-dark: #6d28d9;
+  --secondary-light: #ede9fe;
 
-   --background: #edf2f7;
-   --surface: #FFFFFF;
-   --surface-secondary: #F1F5F9;
+  --background: #edf2f7;
+  --surface: #ffffff;
+  --surface-secondary: #f1f5f9;
 
-   --text-primary: #0F172A;
-   --text-secondary: #475569;
-   --text-muted: #64748B;
-   --text-light: #94A3B8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
 
-   --border: #E2E8F0;
-   --border-light: #F1F5F9;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
 
-   --success: #16A34A;
-   --success-light: #DCFCE7;
+  --success: #16a34a;
+  --success-light: #dcfce7;
 
-   --warning: #F59E0B;
-   --warning-light: #FEF3C7;
-   --error: #DC2626;
-   --error-light: #FEE2E2;
-   --info: #0284C7;
-   --info-light: #E0F2FE;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --error: #dc2626;
+  --error-light: #fee2e2;
+  --info: #0284c7;
+  --info-light: #e0f2fe;
 
-   --shadow-sm: 0 1px 2px rgba(3, 4, 7, 0.048);
-   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-   --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.10);
+  --shadow-sm: 0 1px 2px rgba(3, 4, 7, 0.048);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+
+  --step-size: 32px;
+  --steps: 4;
+  --progress-width: calc((var(--steps) - 1) / var(--steps) * 100%);
 }
