@@ -1,43 +1,211 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-light: #dbeafe;
+    /* ---------- Marca: azul (principal) ---------- */
+    --cor-azul-suave: #dbeafe;
+    --cor-azul-claro: #60a5fa;
+    --cor-azul: #2563eb;
+    --cor-azul-escuro: #1d4ed8;
+    --cor-azul-profundo: #1e3a8a;
 
-  --font-family: "Poppins", sans-serif;
+    /* ---------- Marca: roxo (secundária) ---------- */
+    --cor-roxo-suave: #ede9fe;
+    --cor-roxo-claro: #a78bfa;
+    --cor-roxo: #7c3aed;
+    --cor-roxo-escuro: #6d28d9;
+    --cor-roxo-profundo: #4c1d95;
 
-  --secondary: #7c3aed;
-  --secondary-dark: #6d28d9;
-  --secondary-light: #ede9fe;
+    /* ---------- Apoio ---------- */
+    --cor-rosa: #ec4899;
+    --cor-rosa-suave: #fce7f3;
+    --cor-laranja: #f59e0b;
+    --cor-laranja-suave: #fef3c7;
+    --cor-verde: #16a34a;
+    --cor-verde-suave: #dcfce7;
+    --cor-vermelho: #dc2626;
+    --cor-vermelho-suave: #fee2e2;
+    --cor-ciano: #0284c7;
+    --cor-ciano-suave: #e0f2fe;
+    --cor-estrela: #fbbf24;
+    --cor-branco: #ffffff;
+    --cor-preto: #0d1117;
 
-  --background: #edf2f7;
-  --surface: #ffffff;
-  --surface-secondary: #f1f5f9;
+    /* ---------- Cinzentos ---------- */
+    --cor-cinza-50: #f8fafc;
+    --cor-cinza-100: #f1f5f9;
+    --cor-cinza-200: #e2e8f0;
+    --cor-cinza-300: #cbd5e1;
+    --cor-cinza-400: #94a3b8;
+    --cor-cinza-500: #64748b;
+    --cor-cinza-600: #475569;
+    --cor-cinza-900: #0f172a;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+    /* ---------- Fundos e superfícies ---------- */
+    --cor-fundo: #edf2f7; /* a identidade visual indica #f8fafc */
+    --cor-superficie: #ffffff;
+    --cor-superficie-secundaria: #f1f5f9;
+    --cor-sobreposicao: rgba(15, 23, 42, 0.6);
+    --cor-sobreposicao-banner: rgba(0, 0, 0, 0.6);
 
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
+    /* ---------- Textos ---------- */
+    --cor-texto: var(--cor-cinza-900);
+    --cor-texto-secundario: var(--cor-cinza-600);
+    --cor-texto-apagado: var(--cor-cinza-500);
+    --cor-texto-claro: var(--cor-cinza-400);
+    --cor-texto-invertido: #ffffff;
+    --cor-link: var(--cor-azul);
 
-  --success: #16a34a;
-  --success-light: #dcfce7;
+    /* ---------- Bordas e foco ---------- */
+    --cor-borda: var(--cor-cinza-200);
+    --cor-borda-suave: var(--cor-cinza-100);
+    --cor-borda-forte: var(--cor-cinza-300);
+    --cor-foco: rgba(37, 99, 235, 0.35);
 
-  --warning: #f59e0b;
-  --warning-light: #fef3c7;
-  --error: #dc2626;
-  --error-light: #fee2e2;
-  --info: #0284c7;
-  --info-light: #e0f2fe;
+    /* ---------- Estados ---------- */
+    --cor-sucesso: var(--cor-verde);
+    --cor-sucesso-suave: var(--cor-verde-suave);
+    --cor-aviso: var(--cor-laranja);
+    --cor-aviso-suave: var(--cor-laranja-suave);
+    --cor-erro: var(--cor-vermelho);
+    --cor-erro-suave: var(--cor-vermelho-suave);
+    --cor-info: var(--cor-ciano);
+    --cor-info-suave: var(--cor-ciano-suave);
 
-  --shadow-sm: 0 1px 2px rgba(3, 4, 7, 0.048);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+    /* ---------- Cores das categorias (ícone e fundo suave) ---------- */
+    --cor-categoria-barbearia: #2563eb;
+    --cor-categoria-barbearia-fundo: #dbeafe;
+    --cor-categoria-manicure: #ec4899;
+    --cor-categoria-manicure-fundo: #fce7f3;
+    --cor-categoria-salao: #7c3aed;
+    --cor-categoria-salao-fundo: #ede9fe;
+    --cor-categoria-fotografia: #2563eb;
+    --cor-categoria-fotografia-fundo: #dbeafe;
+    --cor-categoria-aulas: #1e3a8a;
+    --cor-categoria-aulas-fundo: #dbeafe;
+    --cor-categoria-tecnicos: #1d4ed8;
+    --cor-categoria-tecnicos-fundo: #e0f2fe;
+    --cor-categoria-saude: #dc2626;
+    --cor-categoria-saude-fundo: #fee2e2;
+    --cor-categoria-pet: #16a34a;
+    --cor-categoria-pet-fundo: #dcfce7;
+    --cor-categoria-domesticos: #7c3aed;
+    --cor-categoria-domesticos-fundo: #ede9fe;
+    --cor-categoria-outros: #64748b;
+    --cor-categoria-outros-fundo: #f1f5f9;
 
-  --step-size: 32px;
-  --steps: 4;
-  --progress-width: calc((var(--steps) - 1) / var(--steps) * 100%);
+    /* ---------- Gradientes ---------- */
+    --gradiente-botao: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
+    --gradiente-botao-azul: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+    --gradiente-principal: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    --gradiente-etiqueta: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+    --gradiente-hero: linear-gradient(180deg, #dbeafe 0%, #ffffff 100%);
+    --gradiente-chamada: linear-gradient(90deg, #dbeafe 0%, #ede9fe 100%);
+
+    /* Imagens em falta (os gradientes que já usavas nos cartões) */
+    --gradiente-imagem-barbearia: linear-gradient(90deg, rgb(34, 34, 226), rgb(148, 148, 233), rgb(50, 50, 145));
+    --gradiente-imagem-salao: linear-gradient(90deg, rgb(131, 17, 238), rgb(157, 85, 224), rgb(90, 15, 160));
+    --gradiente-imagem-manicure: linear-gradient(90deg, rgb(238, 64, 93), rgb(221, 107, 126), rgb(190, 52, 75));
+    --gradiente-imagem-fotografia: linear-gradient(90deg, rgb(29, 29, 226), rgb(84, 84, 175), rgb(32, 32, 201));
+
+    /* ---------- Tipografia ---------- */
+
+    --font-family: 'Poppins', sans-serif;
+    --tamanho-texto-minusculo: 0.75rem; /* 12px */
+    --tamanho-texto-pequeno: 0.875rem; /* 14px */
+    --tamanho-texto: 1rem; /* 16px */
+    --tamanho-texto-grande: 1.125rem; /* 18px */
+    --tamanho-subtitulo: 1.25rem; /* 20px */
+    --tamanho-titulo-3: 1.5rem; /* 24px */
+    --tamanho-titulo-2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+    --tamanho-titulo-1: clamp(1.75rem, 1.1rem + 2.8vw, 3rem);
+    --tamanho-logo: 1.4rem; /* texto "AgendaPro" do cabeçalho */
+
+    --tamanho-icone-pequeno: 1rem;
+    --tamanho-icone-medio: 1.25rem;
+    --tamanho-icone-grande: 1.5rem;
+    --tamanho-icone-extra: 2rem;
+
+    --peso-fino: 300;
+    --peso-normal: 400;
+    --peso-medio: 500;
+    --peso-seminegrito: 600;
+    --peso-negrito: 700;
+    --peso-extranegrito: 800;
+    --peso-preto: 900;
+
+    --altura-linha-justa: 1.2;
+    --altura-linha: 1.5;
+    --altura-linha-solta: 1.7;
+
+    /* ---------- Espaçamentos ---------- */
+    --espaco-minimo: 0.125rem; /* 2px */
+    --espaco-xs: 0.25rem; /* 4px */
+    --espaco-sm: 0.5rem; /* 8px */
+    --espaco-sm-md: 0.75rem; /* 12px */
+    --espaco-md: 1rem; /* 16px */
+    --espaco-lg: 1.5rem; /* 24px */
+    --espaco-xl: 2rem; /* 32px */
+    --espaco-xxl: 3rem; /* 48px */
+    --espaco-xxxl: 4rem; /* 64px */
+    --espaco-secao: clamp(2rem, 1.2rem + 3vw, 4rem);
+    --margem-pagina: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+
+    /* ---------- Cantos arredondados ---------- */
+    --raio-minimo: 0.25rem; /* 4px */
+    --raio-pequeno: 0.5rem; /* 8px */
+    --raio-medio: 0.75rem; /* 12px */
+    --raio-grande: 1rem; /* 16px */
+    --raio-extra: 1.5rem; /* 24px */
+    --raio-pilula: 999px;
+    --raio-circulo: 50%;
+
+    /* ---------- Bordas ---------- */
+    --espessura-borda: 1px;
+    --espessura-borda-forte: 2px;
+    --borda-fina: 1px solid var(--cor-borda);
+    --borda-suave: 1px solid var(--cor-borda-suave);
+    --borda-forte: 2px solid var(--cor-azul);
+
+    /* ---------- Sombras ---------- */
+    /* As três primeiras são as tuas (--shadow-sm/md/lg), com nome novo */
+    --sombra-pequena: 0 1px 2px rgba(3, 4, 7, 0.048);
+    --sombra-media: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --sombra-grande: 0 10px 25px rgba(15, 23, 42, 0.1);
+    --sombra-extra: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+    --sombra-cartao: var(--sombra-media);
+    --sombra-modal: var(--sombra-extra);
+    --sombra-botao: 0 6px 20px rgba(124, 58, 237, 0.45); /* botões roxos */
+    --sombra-botao-azul: 0 4px 14px rgba(37, 99, 235, 0.35);
+    --sombra-foco: 0 0 0 0.1875rem var(--cor-foco);
+
+    /* ---------- Transições e movimento ---------- */
+    --transicao-rapida: 0.2s ease;
+    --transicao-normal: 0.3s ease;
+    --transicao-lenta: 0.5s ease;
+    --deslocamento-hover: -2px;
+    --escala-clique: 0.97;
+
+    /* ---------- Medidas de layout ---------- */
+    --largura-maxima: 96.875rem; /* 1550px */
+    --largura-modal: 37.5rem; /* 600px */
+    --altura-cabecalho: 5.5rem;
+    --altura-separadores: 3.25rem;
+
+    /* ---------- Camadas (z-index) ---------- */
+    --camada-base: 1;
+    --camada-separadores: 50;
+    --camada-cabecalho: 100;
+    --camada-modal: 1000;
+
+    /* ---------- Cabeçalho (valores específicos do teu header) ---------- */
+    --cabecalho-espaco: 1.3rem; /* entre logo, menu e ações */
+    --cabecalho-margem-lateral: 1.4rem;
+    --cabecalho-botao-tamanho: 2.4rem; /* botão hambúrguer */
+    --cabecalho-botao-raio: 0.3125rem; /* 5px */
+    --cabecalho-entrar-padding-mobile: 0.75rem 0.625rem; /* 12px 10px */
+
+    /* ---------- Etapas do agendamento (modal) ---------- */
+    --tamanho-etapa: 2rem;
+    --etapas: 4;
+    --largura-progresso: calc((var(--etapas) - 1) / var(--etapas) * 100%);
 }
