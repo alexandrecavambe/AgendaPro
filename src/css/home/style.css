@@ -3,7 +3,7 @@ body {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    background-color: var(--surface-secondary);
+    background-color: var(--cor-superficie-secundaria);
     width: 100%;
 }
 
@@ -31,7 +31,7 @@ section {
     display: flex;
     justify-content: space-between;
     padding: 0 0 20px 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--sombra-pequena);
 }
 
 #home .imagem {
@@ -48,26 +48,26 @@ section {
 }
 
 .content h2 {
-    color: var(--primary-dark);
+    color: var(--cor-azul-escuro);
     font-size: clamp(10px, 2vw, 20px);
     padding: 10px 0;
 }
 
 .content h1 {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(1.1rem, 4vw, 2.5em);
-    font-weight: 800;
+    font-weight: var(--peso-extranegrito);
     padding: 10px 0;
 }
 
 .content h1 span {
-    color: var(--primary-dark);
+    color: var(--cor-azul-escuro);
 }
 
 .content p {
-    color: var(--text-primary);
-    font-size: 14px;
-    font-weight: 400;
+    color: var(--cor-texto);
+    font-size: var(--tamanho-texto-pequeno);
+    font-weight: var(--peso-normal);
     width: 70%;
     margin-bottom: 10px;
 }
@@ -88,25 +88,25 @@ section {
 }
 
 .content-input input {
-    padding: 12px 25px;
+    padding: var(--espaco-sm-md) 25px;
     border: none;
     border-radius: 10px;
 }
 
 .search-content button {
-    background-color: var(--primary);
-    color: #fff;
-    font-weight: 500;
+    background-color: var(--cor-azul);
+    color: var(--cor-branco);
+    font-weight: var(--peso-medio);
     padding: 10px;
     margin-left: 10px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transicao-normal);
 }
 
 .search-content button:hover {
-    background-color: var(--primary-dark);
+    background-color: var(--cor-azul-escuro);
     transform: scale(1.02);
 }
 
@@ -118,25 +118,24 @@ section {
 .content-info .info {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: var(--espaco-minimo);
     padding: 5px;
 }
 
 .content-info .info svg {
     width: 16px;
     height: 16px;
-    color: var(--primary);
+    color: var(--cor-azul);
 }
 
 .content-info .info span {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(10px, 2vw, 14px);
 }
 
 #categoria {
-    background-color: var(--surface);
+    background-color: var(--cor-superficie);
     padding: 0 20px 30px 20px;
-
 }
 
 #categoria .all-view {
@@ -146,19 +145,19 @@ section {
 
 #categoria .all-view h1 {
     font-size: clamp(16px, 3vw, 20px);
-    padding: 8px 0;
+    padding: var(--espaco-sm) 0;
 }
 
 .all-view button {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--espaco-sm);
     background-color: transparent;
-    color: var(--primary);
+    color: var(--cor-azul);
     padding: 10px;
     border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transicao-normal);
 }
 
 .all-view button:hover {
@@ -168,7 +167,7 @@ section {
 .content-categorias {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
-    gap: 24px;
+    gap: var(--espaco-lg);
     justify-items: center;
 }
 
@@ -190,20 +189,20 @@ section {
 .categoria-icon button svg {
     height: 40px;
     width: 40px;
-    padding: 8px;
-    border-radius: 50%;
-    background-color: var(--primary);
+    padding: var(--espaco-sm);
+    border-radius: var(--raio-circulo);
+    background-color: var(--cor-azul);
 }
 
 .categoria-icon span {
-    color: var(--text-primary);
-    font-size: 12px;
+    color: var(--cor-texto);
+    font-size: var(--tamanho-texto-minusculo);
 }
 
 #destaque {
-    background-color: var(--surface);
+    background-color: var(--cor-superficie);
     padding: 0 20px 30px 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--sombra-pequena);
 }
 
 #destaque .all-view {
@@ -212,14 +211,14 @@ section {
 }
 
 #destaque .all-view h1 {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(16px, 3vw, 20px);
 }
 
 .cards-destaque {
     display: flex;
     justify-content: flex-start;
-    gap: 8px;
+    gap: var(--espaco-sm);
     width: 100%;
     flex-wrap: nowrap;
 }
@@ -230,31 +229,31 @@ section {
     max-width: 250px;
     width: 100%;
     gap: 15px;
-    padding: 12px;
+    padding: var(--espaco-sm-md);
     border-radius: 10px;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--sombra-media);
 }
 
 .cards-destaque .cards .cards-img {
     max-width: 100%;
     height: 95px;
-    border-radius: 8px;
+    border-radius: var(--raio-pequeno);
 }
 
 .cards .barbearia {
-    background: linear-gradient(90deg, rgb(34, 34, 226), rgb(148, 148, 233), rgb(50, 50, 145));
+    background: var(--gradiente-imagem-barbearia);
 }
 
 .cards .salaodebeleza {
-    background: linear-gradient(90deg, rgb(131, 17, 238), rgb(157, 85, 224), rgb(90, 15, 160));
+    background: var(--gradiente-imagem-salao);
 }
 
 .cards .manicure {
-    background: linear-gradient(90deg, rgb(238, 64, 93), rgb(221, 107, 126), rgb(190, 52, 75));
+    background: var(--gradiente-imagem-manicure);
 }
 
 .cards .fotografia {
-    background: linear-gradient(90deg, rgb(29, 29, 226), rgb(84, 84, 175), rgb(32, 32, 201));
+    background: var(--gradiente-imagem-fotografia);
 }
 
 .cards-destaque .cards-info {
@@ -264,9 +263,9 @@ section {
 }
 
 .cards-info h2 {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(13px, 3vw, 15px);
-    font-weight: 600;
+    font-weight: var(--peso-seminegrito);
     padding: 5px 0;
 }
 
@@ -281,25 +280,25 @@ section {
 }
 
 .cards-icon span {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(10px, 3vw, 14px);
     padding: 5px 0;
 }
 
 .icon-barbearia {
-    color: blue;
+    color: var(--cor-azul-puro);
 }
 
 .icon-manicure {
-    color: palevioletred;
+    color: var(--cor-rosa-palido);
 }
 
 .icon-salaodebeleza {
-    color: blueviolet;
+    color: var(--cor-violeta-azulado);
 }
 
 .icon-fotografia {
-    color: blue;
+    color: var(--cor-azul-puro);
 }
 
 .card-prices {
@@ -308,18 +307,18 @@ section {
     justify-content: space-between;
     gap: 10px;
     padding: 5px;
-    border-radius: 8px;
-    box-shadow: var(--shadow-md);
+    border-radius: var(--raio-pequeno);
+    box-shadow: var(--sombra-media);
 }
 
 .price {
     display: flex;
     justify-content: space-between;
-    padding: 2px 0;
+    padding: var(--espaco-minimo) 0;
 }
 
 .price span {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(8px, 2vw, 12px);
 }
 
@@ -327,7 +326,7 @@ section {
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 8px 0;
+    padding: var(--espaco-sm) 0;
 }
 
 .card-location svg {
@@ -335,23 +334,23 @@ section {
 }
 
 .card-location span {
-    color: var(--text-primary);
+    color: var(--cor-texto);
     font-size: clamp(8px, 2vw, 12px);
 }
 
 .view-business {
-    background-color: var(--primary);
-    color: #fff;
+    background-color: var(--cor-azul);
+    color: var(--cor-branco);
     font-size: clamp(8px, 2vw, 12px);
-    padding: 8px;
+    padding: var(--espaco-sm);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--raio-pequeno);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transicao-normal);
 }
 
 .view-business:hover {
-    background-color: var(--primary-dark);
+    background-color: var(--cor-azul-escuro);
     transform: scale(1.02);
 }
 
@@ -365,15 +364,15 @@ section {
 .profi-content {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: var(--espaco-lg);
 }
 
 .profi-content svg {
-    background-color: rgba(155, 155, 231, 0.685);
-    color: blue;
+    background-color: var(--cor-chamada-icone-fundo);
+    color: var(--cor-azul-puro);
     width: 3.6rem;
     padding: 10px;
-    border-radius: 50%;
+    border-radius: var(--raio-circulo);
 }
 
 .profi-content-info {
@@ -392,16 +391,16 @@ section {
 
 #profissional button {
     height: 40px;
-    background: linear-gradient(90deg, var(--secondary-dark) 0%, var(--secondary) 100%);
-    color: #fff;
+    background: linear-gradient(90deg, var(--cor-roxo-escuro) 0%, var(--cor-roxo) 100%);
+    color: var(--cor-branco);
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--espaco-xs);
     padding: 10px;
     border-radius: 10px;
     border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transicao-normal);
 }
 
 #profissional button span {
